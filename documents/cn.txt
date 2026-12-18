@@ -1,0 +1,8 @@
+Computer Networks: TCP Congestion Control
+TCP congestion control adjusts the amount of data sent according to estimated network congestion. Classic mechanisms include slow start and congestion avoidance. Congestion signals such as packet loss or explicit congestion notification can cause the sender to reduce its sending rate.
+
+Computer Networks: TCP and UDP
+TCP provides a reliable, ordered byte stream with connection management, retransmission and flow control. UDP sends datagrams without guaranteeing delivery or ordering. UDP can have lower protocol overhead but applications must handle any required reliability.
+
+Computer Networks: DNS
+The Domain Name System translates domain names into records such as IP addresses. A resolver may cache responses according to their time to live. DNS caching can reduce lookup latency and network traffic but stale records must eventually expire.

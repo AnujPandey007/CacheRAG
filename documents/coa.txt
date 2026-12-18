@@ -1,0 +1,8 @@
+Computer Architecture: Memory Hierarchy and Locality
+CPU registers and hardware caches are typically smaller and faster than main memory. Locality makes caches effective. Temporal locality means recently accessed data is likely to be accessed again. Spatial locality means nearby memory addresses are likely to be accessed soon.
+
+Computer Architecture: Cache Hits and Misses
+A cache hit occurs when requested data is found in the cache. A cache miss requires fetching the data from a lower level of the memory hierarchy. Hit rate equals hits divided by total accesses. Average access time depends on hit time, miss rate and miss penalty.
+
+Computer Architecture: Cache Organization
+A direct-mapped cache maps each memory block to one cache location. A set-associative cache permits placement within a set. A fully associative cache permits placement anywhere. Associativity can reduce conflict misses at the cost of additional hardware complexity.

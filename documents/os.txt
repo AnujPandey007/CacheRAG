@@ -1,0 +1,11 @@
+Operating Systems: Deadlock
+A deadlock occurs when processes wait indefinitely for resources held by one another. The four necessary Coffman conditions are mutual exclusion, hold and wait, no preemption and circular wait. Deadlock prevention breaks at least one of the necessary conditions.
+
+Operating Systems: Virtual Memory
+A page fault occurs when a process accesses a virtual memory page that is not currently mapped or resident as required. The operating system handles the fault and may load the page from backing storage. An invalid access may instead result in an error. Excessive paging can cause thrashing.
+
+Operating Systems: Scheduling
+FCFS schedules tasks in arrival order. Round Robin assigns each runnable process a time quantum. Shorter quanta can improve responsiveness but increase context-switching overhead. Scheduling policies trade off latency, throughput and fairness.
+
+Operating Systems: Cache Replacement
+FIFO removes the oldest inserted item. LRU removes the item that was accessed least recently. LFU removes the item with the fewest accesses. LRU exploits temporal locality, while LFU exploits long-term popularity. No single policy is best for every workload.
