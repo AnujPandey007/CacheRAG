@@ -4,10 +4,9 @@ CacheRAG is a cache-aware question-answering system that combines a two-level so
 
 ## Features
 
-- L1 hot cache and L2 response cache with configurable entry limits.
+- L1 hot cache and L2 response cache with entry limits.
 - Exact matching and cosine-similarity-based semantic caching.
 - FIFO, LRU, and LFU eviction policies for L2.
-- Optional document retrieval threshold (0.25 in the dashboard).
 - Streamlit dashboard for queries, similarity scores, cache inspection, and benchmarking.
 - Offline extractive demo and online Gemini-powered RAG.
 
@@ -41,23 +40,15 @@ L1 holds references to recently accessed L2 entries, not duplicate answers. L2 s
 Use Python 3.10+ (3.11 recommended).
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
-
-On Windows, activate the environment with `.venv\Scripts\activate`.
 
 ### Offline mode (default)
 
 No API key or model download is required. Hash-based word vectors retrieve the best matching text chunk; no LLM generates the response.
 
 ### Live Gemini mode (optional)
-
-```bash
-python -m pip install -r requirements-live.txt
-```
 
 Create a `.env` file in the project root:
 
@@ -89,10 +80,5 @@ CacheRAG/
 ├── benchmark.py           # Policy comparison
 ├── documents/             # Technical knowledge base
 ├── requirements.txt
-├── requirements-live.txt
 └── README.md
 ```
-
-## Limitations
-
-The cache is in-memory and software-level, not a hardware CPU cache. Similarity does not guarantee equivalent answers; offline embeddings rely on word overlap. Reload the knowledge base after editing notes to invalidate stale cached answers. Exact hits avoid embeddings and generation; live semantic hits still require a query embedding API call.
