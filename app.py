@@ -172,9 +172,6 @@ st.caption(
     f"{'Semantic + exact' if settings.semantic else 'Exact only'} caching"
 )
 
-if not settings.live:
-    st.info("Offline mode retrieves text using deterministic word embeddings. No LLM calls or model downloads.")
-
 ask_tab, cache_tab, benchmark_tab = st.tabs(["Ask", "Cache inspector", "Benchmark"])
 
 with ask_tab:
@@ -182,7 +179,7 @@ with ask_tab:
     with st.form("query_form", clear_on_submit=True):
         query = st.text_input("Your question", placeholder="How does deadlock occur in an operating system?")
         submit = st.form_submit_button("Ask")
-    st.caption("Quick tests — ask the same question twice, then try the reordered version.")
+    st.caption("Quick tests — ask the same question twice. Or, try the button below to ask questions directly from the knowledge base.")
     example_columns = st.columns(3)
     examples = [
         ("Deadlock", "Explain deadlock in OS."),
@@ -274,7 +271,7 @@ with cache_tab:
     with left:
         st.metric("L1 hot entries", f"{len(cache.l1)} / {cache.l1_capacity}")
         st.progress(len(cache.l1) / cache.l1_capacity)
-        st.caption("Exact-match index; references to L2, not duplicate answer storage.")
+        st.caption("Exact-match index.")
     with right:
         st.metric("L2 stored entries", f"{len(cache.l2)} / {cache.max_entries}")
         st.progress(len(cache.l2) / cache.max_entries)
@@ -298,7 +295,7 @@ with cache_tab:
 
 with benchmark_tab:
     st.subheader("Compare eviction policies")
-    st.write("Run the same 14-query sequence against four isolated configurations: no cache, FIFO, LRU and LFU.")
+    #st.write("Run the same 14-query sequence against four isolated configurations: no cache, FIFO, LRU and LFU.")
     st.caption(f"Each policy starts empty with your applied capacities: L1 {settings.l1_capacity}, L2 {settings.capacity}.")
     if st.button("Run benchmark"):
         try:
@@ -319,4 +316,4 @@ with benchmark_tab:
             st.bar_chart(frame.set_index("policy")[["generation_calls"]])
         st.markdown("**Average latency (ms)**")
         st.bar_chart(frame.set_index("policy")[["avg_latency_ms"]])
-        st.caption("Single-run timings vary by workload. Semantic hits should be evaluated for answer correctness.")
+        #st.caption("Single-run timings vary by workload. Semantic hits should be evaluated for answer correctness.")
