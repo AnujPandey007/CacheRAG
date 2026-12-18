@@ -1,5 +1,0 @@
-policy,queries,hit_rate_pct,l1_hits,l2_exact_hits,semantic_hits,generation_calls,avg_latency_ms,new_llm_tokens,peak_cache_payload_bytes,evictions
-NO CACHE,14,0.0,0,0,0,14,0.396,N/A,0,0
-FIFO,14,50.0,1,4,2,7,0.206,N/A,13363,4
-LRU,14,28.57,1,1,2,10,0.635,N/A,13331,7
-LFU,14,35.71,1,2,2,9,0.357,N/A,13331,6
