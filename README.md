@@ -83,6 +83,6 @@ CacheRAG/
 └── README.md
 ```
 
-## Limitations
+## Live Link
 
-The cache is in-memory and software-level, not a hardware CPU cache. Similarity does not guarantee equivalent answers; offline embeddings rely on word overlap. Reload the knowledge base after editing notes to invalidate stale cached answers. Exact hits avoid embeddings and generation; live semantic hits still require a query embedding API call.
+https://cacherag.streamlit.app/
